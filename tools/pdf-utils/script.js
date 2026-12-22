@@ -1,12 +1,13 @@
 'use strict';
 
 const loadedScripts = new Map();
-function loadScript(src, ready) {
+function loadScript(src, integrity, ready) {
     if (ready()) return Promise.resolve();
     if (loadedScripts.has(src)) return loadedScripts.get(src);
     const promise = new Promise((resolve, reject) => {
         const script = document.createElement('script');
         script.src = src; script.async = true;
+        script.integrity = integrity; script.crossOrigin = 'anonymous';
         script.onload = resolve;
         script.onerror = () => reject(new Error('Could not load required library.'));
         document.head.appendChild(script);
@@ -15,29 +16,47 @@ function loadScript(src, ready) {
     return promise;
 }
 async function getJsPdf() {
-    await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js', () => Boolean(window.jspdf));
+    await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js', 'sha384-JcnsjUPPylna1s1fvi1u12X5qjY5OL56iySh75FdtrwhO/SWXgMjoVqcKyIIWOLk', () => Boolean(window.jspdf));
     return window.jspdf.jsPDF;
 }
 async function getPdfLib() {
-    await loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js', () => Boolean(window.PDFLib));
+    await loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js', 'sha384-weMABwrltA6jWR8DDe9Jp5blk+tZQh7ugpCsF3JwSA53WZM9/14PjS5LAJNHNjAI', () => Boolean(window.PDFLib));
     return window.PDFLib.PDFDocument;
 }
 async function getMammoth() {
-    await loadScript('https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js', () => Boolean(window.mammoth));
+    await loadScript('https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js', 'sha384-nFoSjZIoH3CCp8W639jJyQkuPHinJ2NHe7on1xvlUA7SuGfJAfvMldrsoAVm6ECz', () => Boolean(window.mammoth));
     return window.mammoth;
 }
 async function getHtmlToPdf() {
-    await loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js', () => Boolean(window.html2pdf));
+    await loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js', 'sha384-Yv5O+t3uE3hunW8uyrbpPW3iw6/5/Y7HitWJBLgqfMoA36NogMmy+8wWZMpn3HWc', () => Boolean(window.html2pdf));
     return window.html2pdf;
 }
 async function getPdfJs() {
-    await loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js', () => Boolean(window.pdfjsLib));
+    await loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js', 'sha384-/1qUCSGwTur9vjf/z9lmu/eCUYbpOTgSjmpbMQZ1/CtX2v/WcAIKqRv+U1DUCG6e', () => Boolean(window.pdfjsLib));
     window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
     return window.pdfjsLib;
 }
 async function getTesseract() {
-    await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js', () => Boolean(window.Tesseract));
+    await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js', 'sha384-GJqSu7vueQ9qN0E9yLPb3Wtpd7OrgK8KmYzC8T1IysG1bcvxvIO4qtYR/D3A991F', () => Boolean(window.Tesseract));
     return window.Tesseract;
+}
+
+function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
+}
+
+// Pasted HTML is user content: parse it inertly and drop anything that can run code.
+function sanitizeHtml(html) {
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    doc.querySelectorAll('script, iframe, frame, object, embed, link, meta, base, form').forEach(el => el.remove());
+    doc.querySelectorAll('*').forEach(el => {
+        for (const { name, value } of [...el.attributes]) {
+            if (name.startsWith('on') || (/^(href|src|xlink:href|action|formaction)$/.test(name) && /^\s*javascript:/i.test(value))) el.removeAttribute(name);
+        }
+    });
+    const fragment = document.createDocumentFragment();
+    [...doc.head.querySelectorAll('style'), ...doc.body.childNodes].forEach(node => fragment.appendChild(document.importNode(node, true)));
+    return fragment;
 }
 
 // State
@@ -184,7 +203,7 @@ function renderConvertList() {
     list.innerHTML = '';
     convertFiles.forEach((f,i) => {
         const d=document.createElement('div'); d.className='file-item';
-        d.innerHTML=`<span class="file-icon">${fIcon(f.name)}</span><span class="file-name">${f.name}</span><span class="file-meta">${fmt(f.size)}</span><button class="file-remove" data-i="${i}">✕</button>`;
+        d.innerHTML=`<span class="file-icon">${fIcon(f.name)}</span><span class="file-name">${escapeHtml(f.name)}</span><span class="file-meta">${fmt(f.size)}</span><button class="file-remove" data-i="${i}">✕</button>`;
         d.querySelector('.file-remove').addEventListener('click',()=>{convertFiles.splice(i,1);renderConvertList();});
         list.appendChild(d);
     });
@@ -241,7 +260,7 @@ async function renderMergeList(){
     for(const[i,f] of mergeFiles.entries()){
         const pages=await getPageCount(f); if(typeof pages==='number') tp+=pages;
         const item=document.createElement('div'); item.className='file-item'; item.draggable=true; item.dataset.i=i;
-        item.innerHTML=`<span class="file-icon">📄</span><span class="file-name">${f.name}</span><span class="file-pages">${pages}p</span><span class="file-meta">${fmt(f.size)}</span><button class="file-remove" data-i="${i}">✕</button>`;
+        item.innerHTML=`<span class="file-icon">📄</span><span class="file-name">${escapeHtml(f.name)}</span><span class="file-pages">${pages}p</span><span class="file-meta">${fmt(f.size)}</span><button class="file-remove" data-i="${i}">✕</button>`;
         item.addEventListener('dragstart',()=>{dragSrc=i;item.classList.add('dragging');});
         item.addEventListener('dragend',()=>item.classList.remove('dragging'));
         item.addEventListener('dragover',e=>{e.preventDefault();item.classList.add('drag-target');});
@@ -281,7 +300,7 @@ document.getElementById('btnHtmlPdf').addEventListener('click',async()=>{
     showProc('procHtml',true); document.getElementById('btnHtmlPdf').disabled=true;
     try{
         const html2pdf=await getHtmlToPdf();
-        const c=document.createElement('div'); c.innerHTML=html; document.body.appendChild(c);
+        const c=document.createElement('div'); c.appendChild(sanitizeHtml(html)); document.body.appendChild(c);
         const blob=await html2pdf().set({margin:+document.getElementById('mgHtml').value||10,filename:'html-export.pdf',image:{type:'jpeg',quality:.9},html2canvas:{scale:2,useCORS:true},jsPDF:{unit:'mm',format:document.getElementById('psHtml').value,orientation:document.getElementById('orHtml').value}}).from(c).outputPdf('blob');
         document.body.removeChild(c);
         showPreview(blob,'html-export.pdf'); showAlert('HTML converted!');

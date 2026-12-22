@@ -1,11 +1,21 @@
+const HOST_PATTERN = /^(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)*$/;
+
+function isValidHost(host) {
+    return typeof host === 'string' && host.length <= 253 && HOST_PATTERN.test(host);
+}
+
+function isValidPort(port) {
+    return Number.isInteger(port) && port >= 1 && port <= 65535;
+}
+
 // Server History Management
 const HISTORY_KEY = 'mc_server_history';
 const MAX_HISTORY = 10;
 
 function loadHistory() {
     try {
-        const history = localStorage.getItem(HISTORY_KEY);
-        return history ? JSON.parse(history) : [];
+        const history = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+        return Array.isArray(history) ? history.filter(item => isValidHost(item?.host) && isValidPort(item?.port)) : [];
     } catch (e) {
         return [];
     }
@@ -51,10 +61,15 @@ function displayHistory() {
     history.forEach(item => {
         const div = document.createElement('div');
         div.className = 'history-item';
-        div.innerHTML = `
-            <span class="history-text">${escapeHtml(item.host)}:${item.port}</span>
-            <button class="history-remove" onclick="removeFromHistory('${escapeHtml(item.host)}', ${item.port})">×</button>
-        `;
+        const text = document.createElement('span');
+        text.className = 'history-text';
+        text.textContent = `${item.host}:${item.port}`;
+        const remove = document.createElement('button');
+        remove.className = 'history-remove';
+        remove.type = 'button';
+        remove.textContent = '×';
+        remove.addEventListener('click', () => removeFromHistory(item.host, item.port));
+        div.append(text, remove);
         div.onclick = (e) => {
             if (!e.target.classList.contains('history-remove')) {
                 setServer(item.host, item.port);
@@ -153,6 +168,11 @@ async function checkServer() {
         document.getElementById('hostInput').focus();
         return;
     }
+    if (!isValidHost(host) || !isValidPort(port)) {
+        window.showToolAlert('Enter a valid hostname or IPv4 address and a port from 1 to 65535.');
+        document.getElementById('hostInput').focus();
+        return;
+    }
 
     // Save to history
     saveToHistory(host, port);
@@ -170,7 +190,7 @@ async function checkServer() {
 
     try {
         const address = port === 25565 ? host : `${host}:${port}`;
-        const response = await fetch(`https://api.mcstatus.io/v2/status/java/${address}`);
+        const response = await fetch(`https://api.mcstatus.io/v2/status/java/${encodeURIComponent(address)}`);
         const data = await response.json();
 
         const ping = Date.now() - startTime;
@@ -189,13 +209,13 @@ function displayOnlineServer(data, ping) {
     const resultsDiv = document.getElementById('results');
 
     // Use HTML formatted MOTD for colored display
-    const motdHtml = data.motd?.html || escapeHtml(data.motd?.clean || 'No description available');
+    const motdHtml = data.motd?.html ? sanitizeMotd(data.motd.html) : escapeHtml(data.motd?.clean || 'No description available');
 
     // Get player list
     const playerSample = data.players?.list || [];
 
     // Get favicon
-    const favicon = data.icon || null;
+    const favicon = /^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(data.icon || '') ? data.icon : null;
 
     let html = `
         <div class="status-header">
@@ -231,8 +251,8 @@ function displayOnlineServer(data, ping) {
             <h3>👥 PLAYERS</h3>
             <div class="info-content">
                 <div style="font-size: 1.3em; margin-bottom: 10px;">
-                    <strong style="color: #7fb53b;">${data.players?.online || 0}</strong> / 
-                    <strong>${data.players?.max || 0}</strong> players online
+                    <strong style="color: #7fb53b;">${Number(data.players?.online) || 0}</strong> / 
+                    <strong>${Number(data.players?.max) || 0}</strong> players online
                 </div>
     `;
 
@@ -240,7 +260,7 @@ function displayOnlineServer(data, ping) {
         html += `<div class="player-list">`;
         playerSample.slice(0, 15).forEach(player => {
             const playerName = player.name_clean || player.name_raw || 'Unknown';
-            const playerUuid = player.uuid || '';
+            const playerUuid = /^[0-9a-f-]{32,36}$/i.test(player.uuid || '') ? player.uuid : '';
             // Use Crafatar for player head avatars
             const avatarUrl = playerUuid
                 ? `https://crafatar.com/avatars/${playerUuid}?size=32&overlay`
@@ -282,7 +302,7 @@ function displayOnlineServer(data, ping) {
                     </div>
                     <div class="info-item">
                         <strong>Protocol:</strong><br>
-                        ${data.version?.protocol || 'Unknown'}
+                        ${Number.isFinite(data.version?.protocol) ? data.version.protocol : 'Unknown'}
                     </div>
                     <div class="info-item">
                         <strong>Ping:</strong><br>
@@ -372,7 +392,7 @@ function displayOnlineServer(data, ping) {
                     </div>
                     <div class="info-item">
                         <strong>Port:</strong><br>
-                        ${data.port}
+                        ${Number(data.port) || ''}
                     </div>
                     <div class="info-item">
                         <strong>EULA Blocked:</strong><br>
@@ -387,7 +407,7 @@ function displayOnlineServer(data, ping) {
                 <div style="margin-top: 15px; padding-top: 15px; border-top: 2px solid #4a4a4a;">
                     <strong style="color: #a0d468;">SRV Record:</strong><br>
                     Host: ${escapeHtml(data.srv_record.host)}<br>
-                    Port: ${data.srv_record.port}
+                    Port: ${Number(data.srv_record.port) || ''}
                 </div>
         `;
     }
@@ -449,10 +469,30 @@ function displayError(message) {
 }
 
 function escapeHtml(text) {
-    if (!text) return '';
-    const div = document.createElement('div');
-    div.textContent = String(text);
-    return div.innerHTML;
+    if (text == null) return '';
+    return String(text).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
+}
+
+// The MOTD comes from the remote server: keep only text and styled spans.
+const MOTD_STYLES = ['color', 'font-weight', 'font-style', 'text-decoration'];
+function sanitizeMotd(html) {
+    const source = new DOMParser().parseFromString(html, 'text/html').body;
+    const out = document.createElement('div');
+    const copy = (from, to) => from.childNodes.forEach(node => {
+        if (node.nodeType === Node.TEXT_NODE) {
+            to.appendChild(document.createTextNode(node.textContent));
+        } else if (node.nodeType === Node.ELEMENT_NODE && !['SCRIPT', 'STYLE'].includes(node.tagName)) {
+            const span = document.createElement('span');
+            MOTD_STYLES.forEach(prop => {
+                const value = node.style.getPropertyValue(prop);
+                if (value && !/url\(/i.test(value)) span.style.setProperty(prop, value);
+            });
+            copy(node, span);
+            to.appendChild(span);
+        }
+    });
+    copy(source, out);
+    return out.innerHTML;
 }
 
 // Initialize on page load

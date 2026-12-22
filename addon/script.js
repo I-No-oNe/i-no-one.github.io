@@ -56,14 +56,24 @@ function renderTable(tbodyId, rows) {
     tbody.innerHTML = '';
     rows.forEach(([name, desc]) => {
         const tr = document.createElement('tr');
-        tr.innerHTML = `<td class="mod-name">${name}</td><td>${desc}</td>`;
+        const nameCell = document.createElement('td');
+        nameCell.className = 'mod-name';
+        nameCell.textContent = name;
+        const descCell = document.createElement('td');
+        descCell.textContent = desc;
+        tr.append(nameCell, descCell);
         tbody.appendChild(tr);
     });
 }
 
 function renderError(tbodyId, msg) {
-    document.getElementById(tbodyId).innerHTML =
-        `<tr><td colspan="2" class="table-status error">⚠ ${msg}</td></tr>`;
+    const cell = document.createElement('td');
+    cell.colSpan = 2;
+    cell.className = 'table-status error';
+    cell.textContent = `⚠ ${msg}`;
+    const row = document.createElement('tr');
+    row.appendChild(cell);
+    document.getElementById(tbodyId).replaceChildren(row);
 }
 
 // Fetch README
