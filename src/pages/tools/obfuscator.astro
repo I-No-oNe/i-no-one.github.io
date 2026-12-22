@@ -8,7 +8,7 @@ import logic from '../../../tools/obfuscator/script.js?url';
 <ToolsLayout active="obfuscator" title="Obfuscator" description="Encode and decode text locally with your own key.">
   <section class="obf-studio tool-app-card">
     <div class="obf-pane obf-input-pane">
-      <div class="obf-pane-head"><span class="obf-pane-icon"><Icon name="code" size={19} /></span><div><p class="obf-eyebrow">Source</p><h2>Text and key</h2></div></div>
+      <div class="obf-pane-head"><span class="obf-pane-icon"><Icon name="code" size={19} /></span><h2>Text and key</h2></div>
       <div class="input-group">
         <label for="inputText">Input text</label>
         <textarea id="inputText" class="field" placeholder="Write text to encode or paste encoded text to decode…" autocomplete="off"></textarea>
@@ -24,7 +24,7 @@ import logic from '../../../tools/obfuscator/script.js?url';
       </div>
     </div>
     <div class="obf-pane output-container">
-      <div class="obf-pane-head"><span class="obf-pane-icon"><Icon name="lock" size={19} /></span><div><p class="obf-eyebrow">Result</p><h2>Ready to use</h2></div></div>
+      <div class="obf-pane-head"><span class="obf-pane-icon"><Icon name="lock" size={19} /></span><h2>Result</h2></div>
       <div class="input-group">
         <label for="outputText">Output</label>
         <textarea id="outputText" class="field" placeholder="Your encoded or decoded text appears here." readonly autocomplete="off"></textarea>

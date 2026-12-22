@@ -73,33 +73,12 @@ nav ul li a:hover::after { width: 100%; }
 }
 .profile-info { flex: 1; position: relative; z-index: 1; }
 
-.badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 16px; }
-.badge {
-    display: inline-flex; align-items: center; gap: 7px;
-    font-size: .78rem; font-weight: 600; color: var(--ink-2);
-    background: var(--glass-2); border: 1px solid var(--glass-brd);
-    padding: 6px 12px; border-radius: 999px;
-}
-.badge-dot { color: var(--accent-ink); }
-.badge-dot::before {
-    content: ''; width: 7px; height: 7px; border-radius: 50%;
-    background: var(--accent); box-shadow: 0 0 0 0 var(--accent-soft);
-    animation: pulse 2.2s var(--ease) infinite;
-}
-@keyframes pulse {
-    0% { box-shadow: 0 0 0 0 var(--accent-soft); }
-    70% { box-shadow: 0 0 0 7px transparent; }
-    100% { box-shadow: 0 0 0 0 transparent; }
-}
-
 .profile-info h1 {
     font-size: 3rem; font-weight: 900;
     letter-spacing: -.03em; line-height: 1.05;
-    background: linear-gradient(120deg, var(--ink), var(--ink) 55%, var(--accent-ink));
-    -webkit-background-clip: text; background-clip: text;
-    -webkit-text-fill-color: transparent;
 }
-.tagline { color: var(--muted); font-size: 1.08rem; margin: 12px auto 26px; max-width: 48ch; }
+.tagline { color: var(--muted); font-size: 1.08rem; margin: 12px auto 0; max-width: 44ch; text-wrap: balance; }
+.now { color: var(--muted); font-size: .92rem; margin: 8px auto 26px; text-wrap: balance; }
 
 .cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 
@@ -116,11 +95,6 @@ nav ul li a:hover::after { width: 100%; }
 }
 .card > * { position: relative; z-index: 1; }
 .profile-card > .avatar-wrap, .profile-card > .profile-info { z-index: 1; }
-.two-col .card:hover, .contact-card:hover {
-    transform: translateY(-5px);
-    border-color: var(--accent);
-    box-shadow: var(--shadow), inset 0 1px 0 var(--glass-hi), 0 0 0 1px var(--accent-soft);
-}
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 
 /* Three tracks so the title sits in the true centre of the card rather than the
@@ -143,6 +117,17 @@ nav ul li a:hover::after { width: 100%; }
 .two-col .card .card-head { width: 100%; align-items: center; text-align: center; }
 .two-col .card .btn { align-self: center; margin-top: auto; }
 
+/* direct links to the tools */
+.tool-links { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(136px, 100%), 1fr)); gap: 8px; width: 100%; margin-bottom: 20px; }
+.tool-links a {
+    display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 14px;
+    border: 1px solid var(--line); border-radius: 14px; background: var(--glass-2);
+    color: var(--ink); font-size: .92rem; font-weight: 600; text-align: left;
+    transition: border-color var(--speed), color var(--speed);
+}
+.tool-links svg { flex: none; color: var(--accent-ink); }
+.tool-links a:hover { border-color: var(--accent); color: var(--accent-ink); }
+
 .contact-card {
     display: flex; flex-direction: column; align-items: center; text-align: center;
     gap: 20px;
@@ -152,7 +137,6 @@ nav ul li a:hover::after { width: 100%; }
 .contact-card p { margin-top: 5px; }
 
 /* ---------- Project collection ---------- */
-.project-source-note{color:var(--muted);font-size:.75rem;margin-bottom:20px!important}
 #projects.card{padding-inline:0;background:none!important;box-shadow:none!important;border-color:transparent!important;overflow:visible}
 #projects.card::before{display:none}
 .repos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(264px,100%),1fr));gap:12px;text-align:left}
@@ -219,7 +203,21 @@ footer { border-top: 1px solid var(--line); margin-top: 28px; padding: 30px 0; }
     .nav-btn { padding: 7px 10px; font-size: .78rem; }
 }
 
-/* Three compact lanes on phones, two on desktop, with seamless transform loops. */
+/* Desktop: two drifting lanes. Phones, reduced motion and "show all": a still grid. */
+.js .repos-grid.is-short .repo:nth-child(n+7){display:none}
+#projects-toggle{margin-top:20px}
+@media(max-width:820px){
+  .repos-grid{gap:10px}
+  .repo{padding:14px;border-radius:20px}
+  .repo-heading{gap:12px}
+  .repo-icon{flex-basis:40px;width:40px;height:40px;border-radius:11px}
+  .repo h3{font-size:1rem}
+  .repo-category{font-size:.75rem}
+  .repo-description{font-size:.9rem;-webkit-line-clamp:2}
+  .repo-stat{font-size:.78rem}
+  .repo-stat strong{font-size:.88rem}
+  #projects-toggle{width:100%}
+}
 .repos-grid.project-marquee{position:relative;display:flex;flex-direction:column;gap:12px;width:100vw;margin-left:calc(50% - 50vw);overflow:hidden;padding:2px 0}
 .project-marquee::before,.project-marquee::after{content:'';position:absolute;z-index:2;top:0;bottom:0;width:max(28px,calc((100vw - 1128px)/2));pointer-events:none}
 .project-marquee::before{left:0;background:linear-gradient(90deg,var(--bg),transparent)}
@@ -227,7 +225,6 @@ footer { border-top: 1px solid var(--line); margin-top: 28px; padding: 30px 0; }
 .project-row{min-width:0;overflow:hidden;touch-action:pan-y}
 .project-track{display:flex;position:relative;width:max-content;animation:project-drift 76s linear infinite;animation-play-state:paused}
 .project-row:nth-child(2) .project-track{animation-direction:reverse;animation-duration:84s;animation-delay:-4s}
-.project-row:nth-child(3) .project-track{animation-duration:80s;animation-delay:-9s}
 .project-group{position:relative;display:flex;align-items:center;gap:12px;padding-right:12px}
 .project-group .repo{flex:0 0 200px;width:200px;height:200px}
 .project-group .repo-description{min-height:0}
@@ -235,5 +232,3 @@ footer { border-top: 1px solid var(--line); margin-top: 28px; padding: 30px 0; }
 .project-marquee.is-held .project-track,.project-marquee:has(:focus-visible) .project-track{animation-play-state:paused}
 @media(hover:hover) and (pointer:fine){.project-marquee:hover .project-track{animation-play-state:paused}}
 @keyframes project-drift{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@media(max-width:820px){.project-track{animation-duration:68s}.project-row:nth-child(2) .project-track{animation-duration:76s}}
-@media(prefers-reduced-motion:reduce){.repos-grid.project-marquee{width:100%;margin-left:0}.project-track{animation:none!important;display:block;width:auto}.project-group{display:grid;grid-template-columns:repeat(auto-fit,200px);justify-content:center;padding:0}.project-group .repo{width:200px}.project-copy{display:none}.project-marquee::before,.project-marquee::after{display:none}}

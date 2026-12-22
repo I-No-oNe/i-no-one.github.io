@@ -4,12 +4,23 @@ const PROJECT_CACHE_KEY = 'i-no-one:projects:v2';
 const reposContainer = document.getElementById('repos');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const phoneLayout = window.matchMedia('(max-width: 820px)');
+const toggle = document.getElementById('projects-toggle');
+let expanded = false;
 
-function initRows(times = []) {
+function initLayout(times = []) {
     const cards = [...reposContainer.querySelectorAll('.repo')];
-    if (!cards.length) return;
+    const still = expanded || phoneLayout.matches || reducedMotion.matches;
+    toggle.hidden = !cards.length;
+    toggle.textContent = expanded ? 'Show fewer' : `Show all ${cards.length} projects`;
+    toggle.setAttribute('aria-expanded', String(expanded));
+    reposContainer.classList.toggle('is-short', !expanded && still);
+    reposContainer.classList.toggle('project-marquee', cards.length > 0 && !still);
+    if (!still && cards.length) initRows(cards, times);
+}
+
+function initRows(cards, times) {
     const fragment = document.createDocumentFragment();
-    const rowCount = Math.min(phoneLayout.matches ? 3 : 2, cards.length);
+    const rowCount = Math.min(2, cards.length);
     for (let index = 0; index < rowCount; index++) {
         const row = document.createElement('div');
         row.className = 'project-row';
@@ -27,7 +38,6 @@ function initRows(times = []) {
         fragment.append(row);
     }
     reposContainer.replaceChildren(fragment);
-    reposContainer.classList.add('project-marquee');
     // Background API refreshes must not restart an already moving row.
     reposContainer.querySelectorAll('.project-track').forEach((track, index) => {
         const animation = track.getAnimations()[0];
@@ -63,6 +73,12 @@ reposContainer.addEventListener('focusin', event => {
     row.scrollLeft = 0;
 });
 phoneLayout.addEventListener('change', () => render());
+reducedMotion.addEventListener('change', () => render());
+toggle.addEventListener('click', () => {
+    expanded = !expanded;
+    render();
+    if (!expanded) document.getElementById('projects').scrollIntoView({ block: 'start' });
+});
 let visible = false;
 const syncVisibility = () => reposContainer.classList.toggle('is-running', visible && !document.hidden);
 new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; syncVisibility(); }).observe(reposContainer);
@@ -79,7 +95,7 @@ function render() {
             : githubState === 'failed' ? '<p class="muted">Projects could not load. <a href="https://github.com/I-No-oNe?tab=repositories">Browse them on GitHub</a>.</p>'
             : '<p class="muted">No public projects found.</p>');
     reposContainer.setAttribute('aria-busy', String(githubState === 'loading'));
-    initRows(times);
+    initLayout(times);
     if (focusedHref) [...reposContainer.querySelectorAll('a')].find(link => link.href === focusedHref && !link.closest('[hidden]'))?.focus({ preventScroll: true });
 }
 
@@ -92,7 +108,7 @@ function updateData(key, data) {
     render();
 }
 
-if (projectData.github.length) initRows();
+if (projectData.github.length) initLayout();
 else {
     try {
         const cached = JSON.parse(localStorage.getItem(PROJECT_CACHE_KEY));

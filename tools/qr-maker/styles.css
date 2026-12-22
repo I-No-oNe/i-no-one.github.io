@@ -11,7 +11,6 @@
 }
 .qr-compose { display: flex; flex-direction: column; justify-content: center; padding: 28px; text-align: left; }
 .qr-compose-copy { margin-bottom: 24px; }
-.qr-eyebrow { color: var(--accent-ink); font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
 .qr-compose h2 { margin-top: 5px; font-size: clamp(1.35rem, 4vw, 1.75rem); line-height: 1.15; letter-spacing: -.025em; }
 .qr-compose-copy > p:last-child { max-width: 38ch; margin-top: 8px; color: var(--muted); font-size: .9rem; line-height: 1.55; }
 .qr-label { margin-bottom: 7px; color: var(--ink-2); font-size: .78rem; font-weight: 700; }

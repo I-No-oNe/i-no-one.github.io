@@ -3,7 +3,6 @@
   --green: var(--accent); --green-soft: var(--accent-soft); --green-bright: var(--accent);
   --font-body: var(--font); --font-display: var(--font); --orange: #e8953f;
 }
-.eyebrow{color:var(--accent-ink);font-size:.76rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
 .sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
 .js [data-reveal]{opacity:0;transform:translateY(18px) scale(.992);transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:var(--reveal-delay,0ms)}.js [data-reveal].is-visible{opacity:1;transform:none}
 
@@ -39,7 +38,6 @@ header,.sidebar{
 }
 .theme-toggle>span{display:flex;align-items:center;justify-content:center;line-height:0}.theme-toggle svg{display:block}
 .btn.btn-primary,.controls .btn.active{box-shadow:0 8px 20px var(--accent-soft),inset 0 -1px 0 rgba(0,0,0,.18)}
-.btn.btn-primary::after,.controls .btn.active::after{display:none}
 :where(.mobile-menu-toggle,.nav-burger,.server-tag,.clear-history-btn,.controls button,.tab,.btn-p,.btn-s){display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1.1}
 :where(.server-tag,.controls button,.tab,.btn-p,.btn-s){min-height:42px}
 
@@ -53,7 +51,7 @@ header,.sidebar{
 }
 @media(max-width:380px){
   .nav-bar{gap:7px;padding-inline:12px}.nav-actions{gap:6px}.nav-btn{min-height:42px;padding:7px 9px;font-size:.76rem}.theme-toggle{width:42px;height:42px}.mobile-menu-toggle{width:42px;height:42px;flex-basis:42px}.brand-avatar{width:34px;height:34px}.site-header .brand span{font-size:.96rem}
-  .profile-card{padding-inline:15px}.badges{gap:7px}.badge{padding:6px 9px;font-size:.72rem}.profile-info h1{font-size:2rem}.tagline{font-size:.94rem}.card{padding-inline:17px}.card-head h2{font-size:1.45rem}
+  .profile-card{padding-inline:15px}.profile-info h1{font-size:2rem}.tagline{font-size:.94rem}.card{padding-inline:17px}.card-head h2{font-size:1.45rem}
 }
 @media(hover:hover) and (pointer:fine){.glass-panel{transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s var(--ease)}.mobile-link-grid a:hover{border-color:var(--accent);transform:translateY(-1px)}}
 @media(hover:none){#cursor-glow{display:none}}
@@ -64,10 +62,9 @@ header,.sidebar{
 @media(max-width:720px){
   .profile-card{gap:16px;padding:24px 18px}
   .profile-avatar{width:88px;height:88px}
-  .profile-info .badges{margin-bottom:12px}
   .profile-card .cta{grid-template-columns:1fr}
   .profile-card .cta .btn:last-child{grid-column:auto;width:100%;justify-self:stretch}
-  .tagline{margin-bottom:20px}
+  .now{margin-bottom:20px}
   .mobile-menu-toggle,.theme-toggle{width:44px;height:44px;flex-basis:44px}
   .mobile-menu-panel{max-height:calc(100dvh - 96px);overflow-y:auto;overscroll-behavior:contain}
 }

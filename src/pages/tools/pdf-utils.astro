@@ -19,7 +19,7 @@ import logic from '../../../tools/pdf-utils/script.js?url';
 
     <div class="tab-content active" id="convertTab">
       <div class="card">
-        <div class="card-title"><span class="dot"></span>Files to convert</div>
+        <div class="card-title">Files to convert</div>
         <div class="drop-zone" id="dzConvert"><span class="drop-icon"><Icon name="file" size={29} /></span><div class="drop-text">Drop images or documents here</div><div class="drop-hint">or <a href="#" id="brConvert">browse files</a> · JPG PNG GIF TXT DOCX</div></div>
         <input type="file" id="fiConvert" accept=".jpg,.jpeg,.png,.gif,.txt,.docx,.doc" multiple />
         <div class="file-list" id="flConvert"></div>
@@ -36,7 +36,7 @@ import logic from '../../../tools/pdf-utils/script.js?url';
 
     <div class="tab-content" id="mergeTab">
       <div class="card">
-        <div class="card-title"><span class="dot"></span>PDFs to merge <small>drag to reorder</small></div>
+        <div class="card-title">PDFs to merge <small>drag to reorder</small></div>
         <div class="drop-zone" id="dzMerge"><span class="drop-icon"><Icon name="file" size={29} /></span><div class="drop-text">Drop PDF files here</div><div class="drop-hint">or <a href="#" id="brMerge">browse files</a></div></div>
         <input id="fiMerge" type="file" multiple accept=".pdf,application/pdf" />
         <div class="file-list" id="flMerge"></div>
@@ -48,7 +48,7 @@ import logic from '../../../tools/pdf-utils/script.js?url';
 
     <div class="tab-content" id="htmlTab">
       <div class="card">
-        <div class="card-title"><span class="dot"></span>HTML to PDF</div>
+        <div class="card-title">HTML to PDF</div>
         <label class="sr-only" for="htmlInput">HTML source</label><textarea id="htmlInput" rows="12" placeholder="Paste your HTML here…"></textarea>
         <div class="controls">
           <div class="cg"><label for="psHtml">Page size</label><select id="psHtml"><option value="a4">A4</option><option value="letter">Letter</option></select></div>
@@ -62,7 +62,7 @@ import logic from '../../../tools/pdf-utils/script.js?url';
 
     <div class="tab-content" id="splitTab">
       <div class="card">
-        <div class="card-title"><span class="dot"></span>Split PDF</div>
+        <div class="card-title">Split PDF</div>
         <div class="drop-zone" id="dzSplit"><span class="drop-icon"><Icon name="file" size={29} /></span><div class="drop-text">Drop one PDF here</div><div class="drop-hint">or <a href="#" id="brSplit">browse file</a></div></div>
         <input type="file" id="fiSplit" accept=".pdf" />
         <div id="splitControls" class="split-inner" style="display:none;">
@@ -78,7 +78,7 @@ import logic from '../../../tools/pdf-utils/script.js?url';
 
     <div class="tab-content" id="ocrTab">
       <div class="card">
-        <div class="card-title"><span class="dot"></span>Extract text with OCR</div>
+        <div class="card-title">Extract text with OCR</div>
         <div class="drop-zone" id="dzOcr"><span class="drop-icon"><Icon name="file" size={29} /></span><div class="drop-text">Drop a PDF or image here</div><div class="drop-hint">or <a href="#" id="brOcr">browse file</a> · PDF JPG PNG BMP TIFF</div></div>
         <input type="file" id="fiOcr" accept=".pdf,.jpg,.jpeg,.png,.gif,.bmp,.tiff,.tif,image/*,application/pdf" />
         <div class="controls">
@@ -100,7 +100,7 @@ import logic from '../../../tools/pdf-utils/script.js?url';
     </div>
 
     <div class="card preview-card">
-      <div class="preview-header"><div class="card-title"><span class="dot"></span>Preview</div><div class="preview-actions"><div class="preview-info"><span class="status-dot" id="statusDot"></span><span id="previewInfo">No document loaded</span></div><button id="btnDownload" class="btn-s" style="display:none;">Download</button></div></div>
+      <div class="preview-header"><div class="card-title">Preview</div><div class="preview-actions"><div class="preview-info"><span class="status-dot" id="statusDot"></span><span id="previewInfo">No document loaded</span></div><button id="btnDownload" class="btn-s" style="display:none;">Download</button></div></div>
       <div id="previewFrame"><div class="empty-preview"><span class="icon"><Icon name="file" size={32} /></span><strong>Preview ready</strong><p>Your converted PDF appears here.</p></div></div>
     </div>
     </div>
