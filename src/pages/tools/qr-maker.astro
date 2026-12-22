@@ -16,7 +16,7 @@ import logic from '../../../tools/qr-maker/script.js?url';
       <label class="qr-label" for="text">Text or URL</label>
       <div class="input-section">
         <input type="text" id="text" class="field" placeholder="https://example.com" autocomplete="off" />
-        <button class="btn btn-primary" type="button" onclick="generateQR()">Generate QR</button>
+        <button class="btn btn-primary" type="button" id="generateBtn">Generate QR</button>
       </div>
       <p class="privacy-note"><Icon name="lock" size={14} /> Generated in your browser. Nothing is uploaded.</p>
     </div>
@@ -28,7 +28,7 @@ import logic from '../../../tools/qr-maker/script.js?url';
       </div>
       <div class="loading-spinner" id="spinner" aria-label="Generating QR code"></div>
       <div id="qrcode" class="qrcode" role="img" aria-label="Generated QR code" hidden></div><p id="qr-status" class="privacy-note" role="status"></p>
-      <button id="downloadBtn" class="btn qr-download" type="button" onclick="downloadQR()" hidden><Icon name="download" size={16} /> Download PNG</button>
+      <button id="downloadBtn" class="btn qr-download" type="button" hidden><Icon name="download" size={16} /> Download PNG</button>
     </div>
   </section>
   <script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" integrity="sha384-3zSEDfvllQohrq0PHL1fOXJuC/jSOO34H46t6UQfobFOmxE5BpjjaIJY5F2/bMnU" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>

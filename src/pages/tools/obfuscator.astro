@@ -19,8 +19,8 @@ import logic from '../../../tools/obfuscator/script.js?url';
       </div>
       <p class="obf-local"><Icon name="lock" size={14} /> Everything stays in this browser tab.</p>
       <div class="button-group">
-        <button class="btn btn-primary btn-encode" type="button" onclick="encode()">Encode</button>
-        <button class="btn btn-decode" type="button" onclick="decode()">Decode</button>
+        <button class="btn btn-primary btn-encode" type="button" id="encodeBtn">Encode</button>
+        <button class="btn btn-decode" type="button" id="decodeBtn">Decode</button>
       </div>
     </div>
     <div class="obf-pane output-container">
@@ -30,8 +30,8 @@ import logic from '../../../tools/obfuscator/script.js?url';
         <textarea id="outputText" class="field" placeholder="Your encoded or decoded text appears here." readonly autocomplete="off"></textarea>
       </div>
       <div class="action-buttons">
-        <button class="btn copy-btn" type="button" onclick="copyOutput()"><Icon name="copy" size={16} /> Copy output</button>
-        <button class="btn download-btn" type="button" onclick="downloadHistory()"><Icon name="download" size={16} /> Save history</button>
+        <button class="btn copy-btn" type="button" id="copyBtn"><Icon name="copy" size={16} /> Copy output</button>
+        <button class="btn download-btn" type="button" id="historyBtn"><Icon name="download" size={16} /> Save history</button>
       </div>
     </div>
   </section>

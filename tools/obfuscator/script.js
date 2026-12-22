@@ -144,3 +144,8 @@ function downloadHistory() {
 const inputText = document.getElementById('inputText');
 const keyInput = document.getElementById('key');
 const outputText = document.getElementById('outputText');
+
+document.getElementById('encodeBtn').addEventListener('click', encode);
+document.getElementById('decodeBtn').addEventListener('click', decode);
+document.getElementById('copyBtn').addEventListener('click', copyOutput);
+document.getElementById('historyBtn').addEventListener('click', downloadHistory);

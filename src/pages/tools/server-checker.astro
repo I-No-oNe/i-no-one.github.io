@@ -15,14 +15,14 @@ import logic from '../../../tools/server-checker/script.js?url';
         <div class="input-wrapper"><label for="hostInput">Server address</label><input type="text" id="hostInput" class="field" placeholder="hypixel.net" /></div>
         <div class="input-wrapper port-wrapper"><label for="portInput">Port</label><input type="number" id="portInput" class="field port-input" placeholder="25565" value="25565" /></div>
       </div>
-      <button class="btn btn-primary minecraft-btn" type="button" onclick="checkServer()"><span class="btn-text">Check server</span></button>
+      <button class="btn btn-primary minecraft-btn" type="button" id="checkBtn"><span class="btn-text">Check server</span></button>
       <div class="popular-servers">
         <span class="label">Quick picks</span>
         <div class="server-tags">
-          <button class="server-tag" type="button" onclick="setServer('hypixel.net',25565)">Hypixel</button>
-          <button class="server-tag" type="button" onclick="setServer('2b2t.org',25565)">2b2t</button>
-          <button class="server-tag" type="button" onclick="setServer('us.mineplex.com',25565)">Mineplex</button>
-          <button class="server-tag" type="button" onclick="setServer('play.cubecraft.net',25565)">CubeCraft</button>
+          <button class="server-tag" type="button" data-host="hypixel.net">Hypixel</button>
+          <button class="server-tag" type="button" data-host="2b2t.org">2b2t</button>
+          <button class="server-tag" type="button" data-host="us.mineplex.com">Mineplex</button>
+          <button class="server-tag" type="button" data-host="play.cubecraft.net">CubeCraft</button>
         </div>
       </div>
     </div>
@@ -31,7 +31,7 @@ import logic from '../../../tools/server-checker/script.js?url';
     </div>
     </section>
     <div id="historyContainer" class="history-container">
-      <div class="history-header"><h3>Recent servers</h3><button onclick="clearHistory()" class="clear-history-btn" type="button">Clear history</button></div>
+      <div class="history-header"><h3>Recent servers</h3><button id="clearHistoryBtn" class="clear-history-btn" type="button">Clear history</button></div>
       <div id="historyList" class="history-list"></div>
     </div>
   </div>

@@ -54,6 +54,9 @@ function downloadQR() {
     }
 }
 
+document.getElementById('generateBtn').addEventListener('click', generateQR);
+document.getElementById('downloadBtn').addEventListener('click', downloadQR);
+
 document.getElementById('text').addEventListener('keydown', (event) => {
     if (event.key === 'Enter') generateQR();
 });

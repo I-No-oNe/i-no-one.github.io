@@ -221,7 +221,7 @@ function displayOnlineServer(data, ping) {
         <div class="status-header">
             <div class="status-indicator online"></div>
             <div class="status-title">SERVER ONLINE</div>
-            <button class="share-btn" onclick="generateShareLink()" title="Share this server">
+            <button class="share-btn" type="button" title="Share this server">
                 <span>🔗 Share</span>
             </button>
         </div>
@@ -269,7 +269,7 @@ function displayOnlineServer(data, ping) {
             html += `
                 <div class="player-item">
                     ${avatarUrl
-                ? `<img src="${avatarUrl}" alt="${escapeHtml(playerName)}" class="player-avatar" onerror="this.style.display='none'">`
+                ? `<img src="${avatarUrl}" alt="${escapeHtml(playerName)}" class="player-avatar">`
                 : `<div class="player-avatar"></div>`
             }
                     <span>${escapeHtml(playerName)}</span>
@@ -434,6 +434,8 @@ function displayOnlineServer(data, ping) {
     `;
 
     resultsDiv.innerHTML = html;
+    resultsDiv.querySelector('.share-btn').addEventListener('click', generateShareLink);
+    resultsDiv.querySelectorAll('img.player-avatar').forEach(img => img.addEventListener('error', () => { img.style.display = 'none'; }));
 }
 
 function displayOfflineServer(host, port) {
@@ -502,6 +504,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Check for URL parameters
     checkUrlParameters();
+
+    document.getElementById('checkBtn').addEventListener('click', checkServer);
+    document.getElementById('clearHistoryBtn').addEventListener('click', clearHistory);
+    document.querySelectorAll('.server-tag').forEach(tag => tag.addEventListener('click', () => setServer(tag.dataset.host, 25565)));
 
     // Enter key handlers
     document.getElementById('hostInput').addEventListener('keypress', function (e) {
