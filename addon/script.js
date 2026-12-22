@@ -77,8 +77,8 @@ fetch('https://raw.githubusercontent.com/I-No-oNe/No-oNe-Addon/refs/heads/main/R
         renderTable('command-body', parseMarkdownTable(text, 'commands'));
     })
     .catch(err => {
-        renderError('module-body', 'Failed to load: ' + err.message);
-        renderError('command-body', 'Failed to load: ' + err.message);
+        renderError('module-body', 'Failed to load — ' + err.message);
+        renderError('command-body', 'Failed to load — ' + err.message);
     });
 
 // Fetch version
@@ -90,10 +90,10 @@ fetch('https://raw.githubusercontent.com/I-No-oNe/No-oNe-Addon/refs/heads/main/g
     .then(text => {
         const match = text.match(/mod_version\s*=\s*([^\s\r\n]+)/);
         const version = match ? match[1].split('-')[0] : '?.?';
-        document.getElementById('badge-version').textContent = version;
+        document.getElementById('badge-version').textContent = 'V' + version;
     })
     .catch(() => {
-        document.getElementById('badge-version').textContent = 'unknown';
+        document.getElementById('badge-version').textContent = 'V?.?';
     });
 
 function setFavicon(url) {

@@ -59,6 +59,7 @@
     border-radius: 16px; padding: 24px 12px; text-align: center;
     transition: transform .25s var(--ease), border-color .25s var(--ease);
 }
+.time-box:hover { transform: translateY(-4px); border-color: var(--accent); }
 .time-number {
     display: block; font-size: 3rem; font-weight: 900; line-height: 1;
     color: var(--accent-ink); margin-bottom: 10px; letter-spacing: -.02em;
@@ -75,7 +76,7 @@
     font-family: inherit;
     max-width:100%;overflow-wrap:anywhere;text-wrap:balance;
 }
-.controls .btn:hover { border-color: var(--accent); }
+.controls .btn:hover { transform: translateY(-2px); border-color: var(--accent); }
 .controls .btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
 [data-theme="dark"] .controls .btn.active { color: #052012; }
 
@@ -113,14 +114,14 @@
     .topbar .side-brand { padding: 0; }
     .topbar .side-brand img { width: 32px; height: 32px; }
     .topbar-right { margin-left: auto; gap: 7px; }
-    .topbar-right .btn { min-height: 44px; padding: 7px 12px; }
-    .topbar-right .theme-toggle { flex-basis: 44px; width: 44px; height: 44px; border-radius: 13px; }
+    .topbar-right .btn { min-height: 36px; padding: 7px 10px; }
+    .topbar-right .theme-toggle { flex-basis: 36px; width: 36px; height: 36px; border-radius: 11px; }
     .container { padding: 18px 14px 42px; }
 }
 @media (max-width: 480px) {
     .time-box { padding: 16px 8px; }
     .time-number { font-size: 1.8rem; }
-    .topbar .home-button { width: 44px; padding: 0; }
+    .topbar .home-button { width: 36px; padding: 0; }
     .topbar .home-label { display: none; }
     .event-title { font-size: 1.55rem; }
     .countdown-card { padding: 20px; }
@@ -129,7 +130,7 @@
     .controls .btn:last-child:nth-child(odd) { grid-column:1/-1; width:calc(50% - 5px); justify-self:center; }
 }
 @media (max-width: 350px) {
-    .topbar .donate-button { width: 44px; padding: 0; }
+    .topbar .donate-button { width: 36px; padding: 0; }
     .topbar .donate-label { display: none; }
     .frc-brand-copy strong { font-size: .84rem; }
     .frc-brand-copy small { font-size: .6rem; }
