@@ -41,8 +41,6 @@ Sidebar hub, pick a tool from the left:
 ## No-oNe Addon 🔮:
 
 - [CC Addon Site](https://i-no-one.github.io/addon)
-- [CC Addon API Info](https://no-one-s-api-default-rtdb.firebaseio.com/.json)
-- [CC Addon BACKUP Info](https://i-no-one.github.io/addon/info)
 
 ## FRC 🤖:
 

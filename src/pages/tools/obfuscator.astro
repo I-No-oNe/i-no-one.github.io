@@ -14,10 +14,10 @@ import logic from '../../../tools/obfuscator/script.js?url';
         <textarea id="inputText" class="field" placeholder="Write text to encode or paste encoded text to decode…" autocomplete="off"></textarea>
       </div>
       <div class="input-group key-group">
-        <label for="key">Private key</label>
-        <input type="password" id="key" class="field" placeholder="Choose a key only you know" autocomplete="off" />
+        <label for="key">Key</label>
+        <input type="password" id="key" class="field" placeholder="Any word or phrase" autocomplete="off" />
       </div>
-      <p class="obf-local"><Icon name="lock" size={14} /> Everything stays in this browser tab.</p>
+      <p class="obf-local"><Icon name="lock" size={14} /> Everything stays in this browser tab. This scrambles text but is not encryption, so do not use it for passwords or secrets.</p>
       <div class="button-group">
         <button class="btn btn-primary btn-encode" type="button" id="encodeBtn">Encode</button>
         <button class="btn btn-decode" type="button" id="decodeBtn">Decode</button>
