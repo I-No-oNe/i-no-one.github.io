@@ -45,18 +45,10 @@ function escapeHtml(value) {
     return String(value).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
 }
 
-// Pasted HTML is user content: parse it inertly and drop anything that can run code.
-function sanitizeHtml(html) {
-    const doc = new DOMParser().parseFromString(html, 'text/html');
-    doc.querySelectorAll('script, iframe, frame, object, embed, link, meta, base, form').forEach(el => el.remove());
-    doc.querySelectorAll('*').forEach(el => {
-        for (const { name, value } of [...el.attributes]) {
-            if (name.startsWith('on') || (/^(href|src|xlink:href|action|formaction)$/.test(name) && /^\s*javascript:/i.test(value))) el.removeAttribute(name);
-        }
-    });
-    const fragment = document.createDocumentFragment();
-    [...doc.head.querySelectorAll('style'), ...doc.body.childNodes].forEach(node => fragment.appendChild(document.importNode(node, true)));
-    return fragment;
+// Pasted HTML is user content: DOMPurify drops anything that can run code.
+async function sanitizeHtml(html) {
+    await loadScript('https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.5.2/purify.min.js', 'sha384-Zde7GXYEqivtf6MDEdlJYlSvFw8HvMuFNe97MxA/ZaALvsMNSB/+vUheqcIZyTlL', () => Boolean(window.DOMPurify));
+    return window.DOMPurify.sanitize(html, { RETURN_DOM_FRAGMENT: true, FORCE_BODY: true, FORBID_TAGS: ['form'] });
 }
 
 // State
@@ -300,7 +292,7 @@ document.getElementById('btnHtmlPdf').addEventListener('click',async()=>{
     showProc('procHtml',true); document.getElementById('btnHtmlPdf').disabled=true;
     try{
         const html2pdf=await getHtmlToPdf();
-        const c=document.createElement('div'); c.appendChild(sanitizeHtml(html)); document.body.appendChild(c);
+        const c=document.createElement('div'); c.appendChild(await sanitizeHtml(html)); document.body.appendChild(c);
         const blob=await html2pdf().set({margin:+document.getElementById('mgHtml').value||10,filename:'html-export.pdf',image:{type:'jpeg',quality:.9},html2canvas:{scale:2,useCORS:true},jsPDF:{unit:'mm',format:document.getElementById('psHtml').value,orientation:document.getElementById('orHtml').value}}).from(c).outputPdf('blob');
         document.body.removeChild(c);
         showPreview(blob,'html-export.pdf'); showAlert('HTML converted!');
