@@ -11,7 +11,7 @@
   },
   "devDependencies": {
     "@astrojs/astro2tsx": "^0.1.6",
-    "astro": "^7.5.2",
+    "astro": "^7.5.3",
     "tsc-rs": "^0.9.1"
   },
   "overrides": {
